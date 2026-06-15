@@ -123,3 +123,4 @@ You can modify `index.ts` and access the ExpressJS instance from `server` variab
 const server = new Server();
 server.express?.use(...); // <-- access ExpressJS instance
 ```
+# web-accounting
