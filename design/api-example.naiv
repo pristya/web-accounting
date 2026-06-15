@@ -1,24 +1,56 @@
-api post /login {
-  alias login
-  body {
-    email string required
-    password string required
-  }
-  return schema.AuthResponse required
-}
-
 api post /register {
-  alias register
+  alias registerUser
+  description user registration
   body {
     fullname string required
-    email string required
+    username string required
+    password string required
+  }
+  return boolean required
+}
+
+api post /login {
+  alias loginUser
+  description user login
+  body {
+    username string required
     password string required
   }
   return schema.AuthResponse required
 }
 
-api get /my-transaction {
-  alias getMyTransaction
+api post /coa {
+  alias CreateCoa
+  description create new coa
+  headers {
+    authorization string required
+  }
+  body {
+    data array schema.COAPayload required
+  }
+  return schema.COAPayload required
+}
+
+api post /journals {
+  alias CreateJournals
+  description create new journals
+  headers {
+    authorization string required
+  }
+  body {
+    nomor_bukti string required
+    date string required
+    description string required
+    lampiran string required
+    referensi string required
+    entries string required
+  }
+  return schema.JournalRes required
+}
+
+api get /coa {
+  alias GetCoaList
+  description get list of coa
   headers {
     authorization string required
   }
@@ -27,19 +59,102 @@ api get /my-transaction {
     offset number
     q string
   }
-  return {
-    total number required
-    data table.Transaction required
-  } required
+  return table.Coa required
 }
 
-api get /my-transaction/:transaction_id {
-  alias getMyTransactionDetail
+api get /journals {
+    alias GetJournalsList
+    description get list of journals
+    headers {
+      authorization string required
+    }
+    query {
+    limit number
+    offset number
+    q string
+  }
+    return schema.JournalRes required
+}
+
+api get /coa/:id {
+  alias GetCoaDetail
+  description get coa detail by id
   headers {
     authorization string required
   }
   path {
-    transaction_id number required
+    id number required
   }
-  return table.Transaction required
+  return table.Coa required
+}
+
+api get /journals/:id  {
+  alias GetJournalsDetail
+  description get journals detail by id
+  headers {
+    authorization string required
+  }
+  path {
+    id number required
+  }
+  return schema.JournalRes required
+}
+
+api delete /coa/:id {
+  alias DeleteCoa
+  description delete coa by id
+  headers {
+    authorization string required
+  }
+  path {
+    id number required
+  }
+  return table.Coa required
+}
+
+api delete /journals/:id {
+  alias DeleteJournals
+  description delete journals by id
+  headers {
+    authorization string required
+  }
+  path {
+    id number required
+  }
+  return schema.JournalRes required
+}
+
+api put /coa/:id {
+  alias UpdateCoa
+  description coa product by id
+  headers {
+    authorization string required
+  }
+  path {
+    id number required
+  }
+  body {
+    data schema.COAPayload required
+  }
+  return table.Coa required
+}
+
+api put /journals/:id {
+  alias UpdateJournals
+  description journals product by id
+  headers {
+    authorization string required
+  }
+  path {
+    id number required
+  }
+  body {
+    nomor_bukti string required
+    date string required
+    description string required
+    lampiran string required
+    referensi string required
+    entries string required
+  }
+  return schema.JournalRes required
 }

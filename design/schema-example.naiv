@@ -2,3 +2,34 @@ schema AuthResponse {
   token string required
   data table.User required
 }
+
+schema COAPayload {
+  code_account string required
+  account string required
+  jenis string required
+  description string required
+  normal_balance string required
+}
+
+schema Entry {
+  id_coa number required
+  code_account string required
+  debit number required
+  credit number required 
+}
+
+schema getJournals {
+  id string required
+  date string required
+  description string required
+}
+
+schema JournalRes {
+  id number required
+  date string required
+  description string required
+  nomor_bukti string required
+  lampiran string required
+  referensi string required
+  entries schema.Entry required
+}
