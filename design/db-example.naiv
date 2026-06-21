@@ -1,14 +1,14 @@
-enum UserType {
+  enum UserType {
   user
   admin
 }
 
-enum normal_balance {
+enum NormalBalance{
   DEBIT
   KREDIT
 }
 
-enum jenis {
+enum Jenis {
   header
   subheader
   detail
@@ -34,9 +34,9 @@ table Coa {
   id bigint pk inc notnull
   code_account varchar(255) notnull
   account varchar(255) notnull
-  jenis varchar(255) notnull
+  jenis enum.Jenis notnull
   description varchar(255) notnull
-  normal_balance enum.normal_balance notnull
+  normal_balance enum.NormalBalance notnull
   created_by User.id notnull
 }
 

@@ -7,6 +7,9 @@ export class JournalRes {
   @Transform((param?: any): number | null => (param?.value === null || param?.value === undefined || param?.value === '') ? null : parseFloat(param.value))
   @IsNumber({}, { message: 'id must be a number (decimal)' })
   id!: number
+  @IsNotEmpty({ message: 'id_user cannot be empty' })
+  @IsString({ message: 'id_user must be a string' })
+  id_user!: string
   @IsNotEmpty({ message: 'date cannot be empty' })
   @IsString({ message: 'date must be a string' })
   date!: string
@@ -23,8 +26,8 @@ export class JournalRes {
   @IsString({ message: 'referensi must be a string' })
   referensi!: string
   @IsNotEmpty({ message: 'entries cannot be empty' })
-  @IsObject()
-  @ValidateNested()
+  @IsArray()
+  @ValidateNested({ each: true })
   @Type(() => Entry)
-  entries!: Entry
+  entries!: Entry[]
 }

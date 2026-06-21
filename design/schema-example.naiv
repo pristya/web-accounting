@@ -9,6 +9,7 @@ schema COAPayload {
   jenis string required
   description string required
   normal_balance string required
+  created_by number required
 }
 
 schema Entry {
@@ -26,10 +27,11 @@ schema getJournals {
 
 schema JournalRes {
   id number required
+  id_user string required
   date string required
   description string required
   nomor_bukti string required
   lampiran string required
   referensi string required
-  entries schema.Entry required
+  entries array schema.Entry required
 }

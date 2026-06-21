@@ -26,7 +26,12 @@ api post /coa {
     authorization string required
   }
   body {
-    data array schema.COAPayload required
+    code_account string required
+    account string required
+    jenis string required
+    description string required
+    normal_balance string required
+    created_by number required
   }
   return schema.COAPayload required
 }
@@ -55,9 +60,8 @@ api get /coa {
     authorization string required
   }
   query {
-    limit number
-    offset number
-    q string
+    limit number 
+    page number 
   }
   return table.Coa required
 }
@@ -69,10 +73,9 @@ api get /journals {
       authorization string required
     }
     query {
-    limit number
-    offset number
-    q string
-  }
+      limit number 
+      page number 
+    }
     return schema.JournalRes required
 }
 

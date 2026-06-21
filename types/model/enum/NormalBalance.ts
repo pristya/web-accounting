@@ -1,4 +1,4 @@
-export enum normal_balance {
+export enum NormalBalance {
   'DEBIT' = 'DEBIT',
   'KREDIT' = 'KREDIT',
 };

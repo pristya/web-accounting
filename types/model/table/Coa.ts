@@ -1,5 +1,6 @@
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn, BaseEntity } from "typeorm";
-import { normal_balance } from '../../model/enum/normal_balance'
+import { Jenis } from '../../model/enum/Jenis'
+import { NormalBalance } from '../../model/enum/NormalBalance'
 import { User } from '../../model/table/User'
 
 @Entity('Coa')
@@ -23,11 +24,11 @@ export class Coa extends BaseEntity {
   })
   account!: string;
   @Column({
-    type: 'varchar',
+    type: 'enum',
+    enum: Jenis,
     nullable: false,
-    length: 255,
   })
-  jenis!: string;
+  jenis!: Jenis;
   @Column({
     type: 'varchar',
     nullable: false,
@@ -36,10 +37,10 @@ export class Coa extends BaseEntity {
   description!: string;
   @Column({
     type: 'enum',
-    enum: normal_balance,
+    enum: NormalBalance,
     nullable: false,
   })
-  normal_balance!: normal_balance;
+  normal_balance!: NormalBalance;
   @ManyToOne(() => User, x => x.id, { nullable: false })
   @JoinColumn({ name: 'created_by' })
   otm_created_by?: User;

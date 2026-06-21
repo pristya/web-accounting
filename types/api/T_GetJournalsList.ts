@@ -15,11 +15,8 @@ export class T_GetJournalsList_query {
   limit?: number
   @IsOptional()
   @Transform((param?: any): number | null => (param?.value === null || param?.value === undefined || param?.value === '') ? null : parseFloat(param.value))
-  @IsNumber({}, { message: 'offset must be a number (decimal)' })
-  offset?: number
-  @IsOptional()
-  @IsString({ message: 'q must be a string' })
-  q?: string
+  @IsNumber({}, { message: 'page must be a number (decimal)' })
+  page?: number
 }
 
 export type T_GetJournalsList = (request: {
