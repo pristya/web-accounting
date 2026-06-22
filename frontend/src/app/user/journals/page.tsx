@@ -63,12 +63,12 @@ const JournalPage = () => {
 
     try {
       setLoading(true);
-      const journalRes = await new AxiosCaller("http://localhost:3001").call["GET /journals"]({
+      const journalRes = await new AxiosCaller("http://localhost:9415").call["GET /journals"]({
         headers: { authorization: token },
         query: { limit: 9999 },
       });
 
-      const coaRes = await new AxiosCaller("http://localhost:3001").call["GET /coa"]({
+      const coaRes = await new AxiosCaller("http://localhost:9415").call["GET /coa"]({
         headers: { authorization: token },
         query: { limit: 9999 },
       });
@@ -110,7 +110,7 @@ const JournalPage = () => {
     if (!token) return alert("Token tidak ditemukan. Silakan login ulang.");
 
     try {
-      await new AxiosCaller("http://localhost:3001").call["DELETE /journals/:id"]({
+      await new AxiosCaller("http://localhost:9415").call["DELETE /journals/:id"]({
         headers: { authorization: token },
         paths: { id },
       });
@@ -199,7 +199,7 @@ const JournalPage = () => {
     }
     
     try {
-      await new AxiosCaller("http://localhost:3001").call["PUT /journals/:id"]({
+      await new AxiosCaller("http://localhost:9415").call["PUT /journals/:id"]({
         headers: { authorization: token },
         paths: { id: editData.id },
         body: {

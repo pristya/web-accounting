@@ -73,16 +73,16 @@ const Dashboard = () => {
     try {
       setLoading(true);
       setError(null);
-      const axiosCaller = new AxiosCaller("http://localhost:3001"); 
+      const axiosCaller = new AxiosCaller("http://localhost:9415"); 
 
       const [journalRes, coaRes] = await Promise.all([
         axiosCaller.call["GET /journals"]({
           headers: { authorization: token },
-          query: { limit: 9999 }, // Ambil semua jurnal
+          query: { limit: 9999, page: 1}, // Ambil semua jurnal
         }),
         axiosCaller.call["GET /coa"]({
           headers: { authorization: token },
-          query: { limit: 9999 }, // Ambil semua Coa
+          query: { limit: 9999, page: 1}, // Ambil semua Coa
         }),
       ]);
 

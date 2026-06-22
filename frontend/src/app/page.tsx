@@ -1,8 +1,8 @@
-import HomePage from "./user/home/page"
-
+import HomePage from "./user/home/page";
 
 const Page = () => {
-    return <HomePage />
+  return <HomePage />
+
 }
 
 export default Page;

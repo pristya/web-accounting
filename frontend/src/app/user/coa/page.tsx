@@ -45,11 +45,11 @@ const CoaPage = () => {
 
     try {
       setLoading(true);
-      const res = await new AxiosCaller("http://localhost:3001").call[
+      const res = await new AxiosCaller("http://localhost:9415").call[
         "GET /coa"
       ]({
         headers: { authorization: token },
-        query: {limit: 9999},
+        query: { limit: 9999, page: 1 },
       });
 
       // ✅ Urutkan berdasarkan code_account (numerik)
@@ -72,7 +72,7 @@ const CoaPage = () => {
 
   // ========================= HANDLE FORM =========================
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -96,17 +96,25 @@ const CoaPage = () => {
 
     try {
       setLoading(true);
+
+      // --- PERBAIKAN DI SINI ---
+      // Gabungkan data form dengan property created_by
+      const payloadData = {
+        ...form,
+        created_by: 3, // Untuk sementara kita isi angka 1 (Bisa diganti dengan ID User yang login nanti)
+      };
+
       if (editId) {
-        await new AxiosCaller("http://localhost:3001").call["PUT /coa/:id"]({
+        await new AxiosCaller("http://localhost:9415").call["PUT /coa/:id"]({
           headers: { authorization: token },
           paths: { id: editId },
-          body: { data: form },
+          body: { data: payloadData }, // Kirim payloadData, bukan form
         });
         alert("Akun berhasil diedit!");
       } else {
-        await new AxiosCaller("http://localhost:3001").call["POST /coa"]({
+        await new AxiosCaller("http://localhost:9415").call["POST /coa"]({
           headers: { authorization: token },
-          body: { data: form },
+          body: { data: payloadData }, // Kirim payloadData, bukan form
         });
         alert("Akun berhasil ditambahkan!");
       }
@@ -124,7 +132,7 @@ const CoaPage = () => {
     } catch (err) {
       console.error("Error:", err);
       alert(
-        editId ? "Gagal mengedit akun!" : "Gagal membuat akun, coba cek lagi!"
+        editId ? "Gagal mengedit akun!" : "Gagal membuat akun, coba cek lagi!",
       );
     } finally {
       setLoading(false);
@@ -139,7 +147,7 @@ const CoaPage = () => {
     if (!token) return alert("Token tidak ditemukan. Silakan login ulang.");
 
     try {
-      await new AxiosCaller("http://localhost:3001").call["DELETE /coa/:id"]({
+      await new AxiosCaller("http://localhost:9415").call["DELETE /coa/:id"]({
         headers: { authorization: token },
         paths: { id },
       });
@@ -170,8 +178,8 @@ const CoaPage = () => {
   return (
     <>
       <div className="flex min-h-screen pt-14">
-      <Sidebar />
-        <Navbar hideMenu/>
+        <Sidebar />
+        <Navbar hideMenu />
         <main className="container mx-auto p-6 bg-white rounded-lg shadow-md text-black">
           {/* Navbar di atas */}
           <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
@@ -245,7 +253,7 @@ const CoaPage = () => {
                         .includes(searchTerm.toLowerCase()) ||
                       item.account
                         .toLowerCase()
-                        .includes(searchTerm.toLowerCase())
+                        .includes(searchTerm.toLowerCase()),
                   )
                   .map((coa, index) => {
                     let rowColor = "";
@@ -290,7 +298,7 @@ const CoaPage = () => {
                           <button
                             onClick={() =>
                               setDropdownOpen(
-                                dropdownOpen === coa.id ? null : coa.id
+                                dropdownOpen === coa.id ? null : coa.id,
                               )
                             }
                             className="text-green-400 hover:text-green-900 transition text-xl font-bold"
@@ -322,7 +330,6 @@ const CoaPage = () => {
             </table>
           </div>
         </main>
-
       </div>
 
       {/* ====== POPUP DETAIL COA ====== */}
@@ -459,8 +466,8 @@ const CoaPage = () => {
                   className="border border-black rounded p-2 w-full bg-white"
                 >
                   <option value="">-- Pilih Normal Balance --</option>
-                  <option value="debit">Debit</option>
-                  <option value="kredit">Kredit</option>
+                  <option value="DEBIT">DEBIT</option>
+                  <option value="KREDIT">KREDIT</option>
                 </select>
               </div>
 

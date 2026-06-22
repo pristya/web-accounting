@@ -44,14 +44,14 @@ const JournalDetail = () => {
     try {
       setLoading(true);
 
-      const journalRes = await new AxiosCaller("http://localhost:3001").call[
+      const journalRes = await new AxiosCaller("http://localhost:9415").call[
         "GET /journals"
       ]({
         headers: { authorization: token },
         query: { limit: 9999 },
       });
 
-      const coaRes = await new AxiosCaller("http://localhost:3001").call[
+      const coaRes = await new AxiosCaller("http://localhost:9415").call[
         "GET /coa"
       ]({
         headers: { authorization: token },

@@ -72,11 +72,11 @@ const transactionPage = () => {
       if (!token) return alert("Token tidak ditemukan. Silakan login ulang.");
 
       try {
-        const res = await new AxiosCaller("http://localhost:3001").call[
+        const res = await new AxiosCaller("http://localhost:9415").call[
           "GET /coa"
         ]({
           headers: { authorization: token },
-          query: { limit: 9999 },
+          query: { limit: 9999, page: 1},
         });
         setCoaList(res);
         
@@ -134,7 +134,7 @@ const transactionPage = () => {
   const handleSimpanDraft = () => {
 
     if (!isDraftLocked) {
-      // ✅ Simpan draft di lokal saja, bukan ke database
+      // Simpan draft di lokal saja, bukan ke database
       const entries: Entry[] = rows
         .filter((r) => r.akunId && (r.debit > 0 || r.credit > 0))
         .map((r) => {
@@ -186,7 +186,7 @@ const transactionPage = () => {
       return alert("Total debit dan kredit harus seimbang!");
 
     try {
-      const res = await new AxiosCaller("http://localhost:3001").call[
+      const res = await new AxiosCaller("http://localhost:9415").call[
         "POST /journals"
       ]({
         headers: { authorization: token },
@@ -201,7 +201,7 @@ const transactionPage = () => {
 
       setNomorBukti(res.nomor_bukti);
       alert(`Transaksi berhasil diposting!\nNomor Bukti: ${res.nomor_bukti}`);
-      handleReset(); // 🧹 bersihkan form
+      handleReset(); //  bersihkan form
       setIsDraftLocked(false); // buka form kosong lagi
     } catch (err) {
       console.error("Gagal posting transaksi:", err);

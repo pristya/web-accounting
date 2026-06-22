@@ -59,7 +59,7 @@ const NeracaSaldoPage = () => {
             const token = localStorage.getItem("token");
             if (!token) return alert("Token tidak ditemukan. Silakan login ulang.");
 
-            const axiosClient = new AxiosCaller("http://localhost:3001");
+            const axiosClient = new AxiosCaller("http://localhost:9415");
 
             const [journalsRes, coaRes] = await Promise.all([
                 axiosClient.call["GET /journals"]({ headers: { authorization: token }, query: { limit: 9999 } }),

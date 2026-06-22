@@ -78,7 +78,7 @@ const LoginPage = () => {
 
     try {
       // Panggil API login
-      const res = await new AxiosCaller("http://localhost:3001").call[
+      const res = await new AxiosCaller("http://localhost:9415").call[
         "POST /login"
       ]({
         body: {
@@ -89,9 +89,9 @@ const LoginPage = () => {
 
       // Jika berhasil, simpan token dan data user ke localStorage
       localStorage.setItem("token", res.token);
-      if (res.user) {
-        localStorage.setItem("fullname", res.user.fullname);
-        localStorage.setItem("username", res.user.username);
+      if (res.data) {
+        localStorage.setItem("fullname", res.data.fullname);
+        localStorage.setItem("username", res.data.username);
         alert("Login berhasil!");
 
         // Arahkan ke halaman dashboard

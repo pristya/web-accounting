@@ -12,12 +12,14 @@ const RegisterPage = () => {
     fullname: "",
     username: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -25,7 +27,12 @@ const RegisterPage = () => {
     e.preventDefault();
 
     // Validasi input
-    if (!form.fullname || !form.username || !form.password || !form.confirmPassword) {
+    if (
+      !form.fullname ||
+      !form.username ||
+      !form.password ||
+      !form.confirmPassword
+    ) {
       setError("Semua field wajib diisi!");
       return;
     }
@@ -41,7 +48,9 @@ const RegisterPage = () => {
     setError("");
     setLoading(true);
     try {
-      const res = await new AxiosCaller("http://localhost:3001").call["POST /register"]({
+      const res = await new AxiosCaller("http://localhost:9415").call[
+        "POST /register"
+      ]({
         body: { ...form },
       });
 
@@ -62,72 +71,72 @@ const RegisterPage = () => {
 
   return (
     <>
-    <Navbar />
-    <div
-      className="relative flex justify-center items-center min-h-screen bg-center bg-cover"
-      style={{ backgroundImage: `url('/bgrl.jpg')` }}
-    >
-      {/* overlay redup */}
-      <div className="absolute inset-0 bg-black opacity-30"></div>
-
-      {/* form */}
-      <form
-        onSubmit={handleSubmit}
-        className="relative bg-white p-6 mx-10 rounded-2xl shadow-lg w-full max-w-sm space-y-4 text-black border border-gray-400"
+      <Navbar />
+      <div
+        className="relative flex justify-center items-center min-h-screen bg-center bg-cover"
+        style={{ backgroundImage: `url('/bgrl.jpg')` }}
       >
-        <h1 className="text-2xl font-bold text-center mb-4">Register Page</h1>
+        {/* overlay redup */}
+        <div className="absolute inset-0 bg-black opacity-30"></div>
 
-        <input
-          name="fullname"
-          placeholder="Fullname"
-          onChange={handleChange}
-          value={form.fullname}
-          className="w-full p-2 border border-gray-300 rounded"
-        />
-        <input
-          name="username"
-          placeholder="Username"
-          onChange={handleChange}
-          value={form.username}
-          className="w-full p-2 border border-gray-300 rounded"
-        />
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          onChange={handleChange}
-          value={form.password}
-          className="w-full p-2 border border-gray-300 rounded"
-        />
-        <input
-          name="confirmPassword"
-          type="password"
-          placeholder="Konfirmasi Password"
-          onChange={handleChange}
-          value={form.confirmPassword}
-          className="w-full p-2 border border-gray-300 rounded"
-        />
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600 disabled:bg-gray-400"
+        {/* form */}
+        <form
+          onSubmit={handleSubmit}
+          className="relative bg-white p-6 mx-10 rounded-2xl shadow-lg w-full max-w-sm space-y-4 text-black border border-gray-400"
         >
-          {loading ? "Loading..." : "Register"}
-        </button>
+          <h1 className="text-2xl font-bold text-center mb-4">Register Page</h1>
 
-        {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+          <input
+            name="fullname"
+            placeholder="Fullname"
+            onChange={handleChange}
+            value={form.fullname}
+            className="w-full p-2 border border-gray-300 rounded"
+          />
+          <input
+            name="username"
+            placeholder="Username"
+            onChange={handleChange}
+            value={form.username}
+            className="w-full p-2 border border-gray-300 rounded"
+          />
+          <input
+            name="password"
+            type="password"
+            placeholder="Password"
+            onChange={handleChange}
+            value={form.password}
+            className="w-full p-2 border border-gray-300 rounded"
+          />
+          <input
+            name="confirmPassword"
+            type="password"
+            placeholder="Konfirmasi Password"
+            onChange={handleChange}
+            value={form.confirmPassword}
+            className="w-full p-2 border border-gray-300 rounded"
+          />
 
-        <p className="text-center text-gray-600 mt-1 text-sm">
-          Sudah punya akun?{" "}
-          <a href="/auth/login" className="text-blue-500 hover:underline">
-            Login disini
-          </a>
-        </p>
-      </form>
-    </div>
-      <Footer />  
-      </>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600 disabled:bg-gray-400"
+          >
+            {loading ? "Loading..." : "Register"}
+          </button>
+
+          {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+
+          <p className="text-center text-gray-600 mt-1 text-sm">
+            Sudah punya akun?{" "}
+            <a href="/auth/login" className="text-blue-500 hover:underline">
+              Login disini
+            </a>
+          </p>
+        </form>
+      </div>
+      <Footer />
+    </>
   );
 };
 

@@ -172,7 +172,7 @@ const BalanceSheetReportPage = () => {
     try {
       setLoading(true);
       setError(null);
-      const axiosCaller = new AxiosCaller("http://localhost:3001");
+      const axiosCaller = new AxiosCaller("http://localhost:9415");
 
       const [journalRes, coaRes] = await Promise.all([
         axiosCaller.call["GET /journals"]({
